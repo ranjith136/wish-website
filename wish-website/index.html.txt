@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Personal Wishes for You!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            margin: 10px;
+        }
+        #photo-display {
+            width: 300px;
+            height: 300px;
+            margin: 20px auto;
+            position: relative;
+        }
+        #photo-display img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            position: absolute;
+            transition: opacity 1s;
+        }
+        .wish {
+            font-size: 20px;
+            color: #333;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="input-page">
+        <h1>Welcome to Your Special Wishes!</h1>
+        <p>Enter your name to see your personalized message:</p>
+        <input type="text" id="friend-name" placeholder="Type your name here">
+        <button onclick="showWishes()">See My Wishes</button>
+    </div>
+
+    <div class="container" id="wish-page" style="display:none;">
+        <h1>Hello, <span id="name-display"></span>!</h1>
+        <div class="wish" id="wish-message"></div>
+        <div id="photo-display"></div>
+        <button onclick="goBack()">Back</button>
+    </div>
+
+    <script>
+        // Personalized wishes for your friends
+        const messages = {
+            "alex": "Dear Alex, you're an amazing friend! Wishing you all the happiness in the world!",
+            "sarah": "Sarah, you light up every room you enter! May all your dreams come true!",
+            "default": "You're so special to me! Thanks for being you!"
+        };
+
+        // Photos for each friend
+        const photos = {
+            "alex": ["images/alex1.jpg", "images/alex2.jpg", "images/alex3.jpg"],
+            "sarah": ["images/sarah1.jpg", "images/sarah2.jpg", "images/sarah3.jpg"],
+            "default": ["images/friend1.jpg", "images/friend2.jpg", "images/friend3.jpg"]
+        };
+
+        function showWishes() {
+            const name = document.getElementById('friend-name').value.toLowerCase();
+            const displayName = name.charAt(0).toUpperCase() + name.slice(1);
+            
+            // Show the name
+            document.getElementById('name-display').textContent = displayName;
+            
+            // Show the appropriate message
+            const message = messages[name] || messages["default"];
+            document.getElementById('wish-message').textContent = message;
+            
+            // Show the photos
+            const photoContainer = document.getElementById('photo-display');
+            photoContainer.innerHTML = '';
+            
+            const photoSet = photos[name] || photos["default"];
+            let currentPhoto = 0;
+            
+            // Create all image elements
+            photoSet.forEach((photo, index) => {
+                const img = document.createElement('img');
+                img.src = photo;
+                img.alt = ${displayName}'s photo ${index + 1};
+                img.style.opacity = index === 0 ? '1' : '0';
+                photoContainer.appendChild(img);
+            });
+            
+            // Rotate photos every 3 seconds
+            setInterval(() => {
+                const allPhotos = photoContainer.getElementsByTagName('img');
+                allPhotos[currentPhoto].style.opacity = '0';
+                currentPhoto = (currentPhoto + 1) % allPhotos.length;
+                allPhotos[currentPhoto].style.opacity = '1';
+            }, 3000);
+            
+            // Switch to wish page
+            document.getElementById('input-page').style.display = 'none';
+            document.getElementById('wish-page').style.display = 'block';
+        }
+        
+        function goBack() {
+            document.getElementById('input-page').style.display = 'block';
+            document.getElementById('wish-page').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
